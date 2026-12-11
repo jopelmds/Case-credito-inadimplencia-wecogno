@@ -20,7 +20,7 @@ MATURACAO_TARGETS = {
 def adicionar_flags_maturacao(base, data_corte):
     """Marca dias corridos e MOB em colunas independentes."""
     datas = base["proxy_data_solicitacao"]
-    corte = pd.Timestamp(data_corte)
+    corte = data_corte if isinstance(data_corte, pd.Series) else pd.Timestamp(data_corte)
     for dias in (30, 90, 180):
         base[f"maturacao_{dias}d"] = datas.add(pd.Timedelta(days=dias)).le(corte).astype("int8")
     for meses in (3, 6):
